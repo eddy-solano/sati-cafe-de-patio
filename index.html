@@ -1512,6 +1512,21 @@
   display: none !important;
 }
 
+.hero-brand {
+  margin: 18px 0 28px;
+}
+
+.hero-brand-logo {
+  display: block;
+  width: min(420px, 85%);
+  height: auto;
+  object-fit: contain;
+
+  margin-left: -35px;
+  margin-right: auto;
+}
+
+
   </style>
 </head>
 
@@ -1554,12 +1569,17 @@
   <header class="hero" id="inicio">
 
     <div>
+      
       <div class="eyebrow">Café · cocina · patio</div>
 
-      <h1>
-        SATI
-        <span>CAFÉ DE PATIO</span>
-      </h1>
+     <div class="hero-brand">
+ 
+      <img
+        src="./images/sati-logo.png"
+        alt="SATI Café de Patio"
+        class="hero-brand-logo"
+  >
+</div> 
 
       <p class="hero-copy">
         Un rinconcito para tomar café, comer rico
