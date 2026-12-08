@@ -1,0 +1,2788 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Sati Café de Patio</title>
+  <meta
+    name="description"
+    content="Sati Café de Patio. Café, comida y momentos para disfrutar sin prisas."
+  >
+
+  <style>
+    /* =========================================================
+       SATI CAFÉ DE PATIO
+       Todo está contenido en este único archivo.
+       ========================================================= */
+
+    :root {
+      --paper: #eee9db;
+      --paper-2: #e5decc;
+      --ink: #26261f;
+      --green: #4c5b3b;
+      --green-dark: #34402a;
+      --terracotta: #ad6046;
+      --cream: #f7f2e7;
+      --line: rgba(38, 38, 31, 0.22);
+      --white: #fffdf7;
+      --shadow: 0 20px 60px rgba(39, 38, 28, 0.12);
+
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: Arial, Helvetica, sans-serif;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background:
+        radial-gradient(circle at 15% 15%, rgba(255,255,255,.5), transparent 25%),
+        radial-gradient(circle at 85% 30%, rgba(90,100,62,.10), transparent 30%),
+        linear-gradient(135deg, var(--paper), var(--paper-2));
+      color: var(--ink);
+      font-family: var(--sans);
+      line-height: 1.5;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: .14;
+      z-index: 9999;
+      background-image:
+        repeating-linear-gradient(
+          0deg,
+          transparent 0,
+          transparent 3px,
+          rgba(0,0,0,.025) 4px
+        );
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    button,
+    input {
+      font: inherit;
+    }
+
+    button,
+    a {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* =========================================================
+       NAV
+       ========================================================= */
+
+    .nav {
+      width: 100%;
+      height: 70px;
+      padding: 0 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--line);
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 1000;
+      background: rgba(238, 233, 219, .88);
+      backdrop-filter: blur(15px);
+    }
+
+    .brand-mark {
+      width: 45px;
+      height: 45px;
+      border: 1.5px solid var(--ink);
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-family: var(--serif);
+      font-weight: bold;
+      font-size: 15px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .nav-links a {
+      font-size: 12px;
+      letter-spacing: .19em;
+      text-transform: uppercase;
+      position: relative;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      bottom: -6px;
+      left: 0;
+      width: 0;
+      height: 1px;
+      background: var(--ink);
+      transition: width .25s ease;
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .cart-top {
+      border: 1px solid var(--ink);
+      border-radius: 30px;
+      padding: 10px 15px;
+      background: var(--ink);
+      color: var(--paper);
+      cursor: pointer;
+      font-size: 11px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    /* =========================================================
+       HERO
+       ========================================================= */
+
+    .hero {
+      min-height: 100vh;
+      padding: 125px 7vw 55px;
+      display: grid;
+      grid-template-columns: 1.08fr .92fr;
+      align-items: center;
+      gap: 45px;
+      border-bottom: 1px solid var(--line);
+      overflow: hidden;
+    }
+
+    .eyebrow {
+      color: var(--terracotta);
+      font-size: 12px;
+      font-weight: bold;
+      letter-spacing: .32em;
+      text-transform: uppercase;
+      margin-bottom: 22px;
+    }
+
+    .hero h1 {
+      font-family: var(--serif);
+      font-size: clamp(75px, 10vw, 165px);
+      font-weight: 400;
+      line-height: .72;
+      letter-spacing: -.065em;
+      margin-bottom: 40px;
+    }
+
+    .hero h1 span {
+      display: block;
+      font-size: .54em;
+      letter-spacing: -.025em;
+      color: var(--green);
+      margin-top: .2em;
+    }
+
+    .hero-copy {
+      max-width: 525px;
+      font-family: var(--serif);
+      font-size: clamp(19px, 2vw, 26px);
+      margin-bottom: 32px;
+    }
+
+    .actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      min-width: 190px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--ink);
+      border-radius: 999px;
+      padding: 16px 25px;
+      font-size: 11px;
+      font-weight: bold;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      transition: .25s ease;
+      cursor: pointer;
+      background: transparent;
+    }
+
+    .btn-dark {
+      background: var(--ink);
+      color: var(--cream);
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 9px 25px rgba(0,0,0,.12);
+    }
+
+    .hero-note {
+      margin-top: 25px;
+      font-size: 12px;
+      letter-spacing: .05em;
+      opacity: .72;
+    }
+
+    .hero-note .dot {
+      width: 9px;
+      height: 9px;
+      background: #6b883f;
+      border-radius: 50%;
+      display: inline-block;
+      margin-right: 8px;
+      box-shadow: 0 0 0 5px rgba(107, 136, 63, .12);
+    }
+
+    /* Hero illustration */
+
+    .hero-art {
+      display: grid;
+      place-items: center;
+      min-height: 560px;
+      position: relative;
+    }
+
+    .sun {
+      width: min(35vw, 470px);
+      height: min(35vw, 470px);
+      min-width: 310px;
+      min-height: 310px;
+      border-radius: 50%;
+      background: #d4c192;
+      opacity: .7;
+      position: absolute;
+    }
+
+    .patio-card {
+      width: min(90%, 470px);
+      min-height: 540px;
+      z-index: 2;
+      border: 1px solid var(--ink);
+      border-radius: 240px 240px 35px 35px;
+      padding: 55px 35px 35px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      background:
+        linear-gradient(rgba(247,242,231,.68), rgba(247,242,231,.78)),
+        linear-gradient(135deg, #ccd2ad, #eee3c5);
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .leaf {
+      position: absolute;
+      width: 95px;
+      height: 160px;
+      border: 2px solid var(--green);
+      border-radius: 100% 0 100% 0;
+      opacity: .8;
+    }
+
+    .leaf.one {
+      left: 35px;
+      top: 125px;
+      transform: rotate(-30deg);
+    }
+
+    .leaf.two {
+      right: 28px;
+      top: 180px;
+      transform: rotate(30deg) scale(.8);
+    }
+
+    .table-line {
+      height: 2px;
+      width: 100%;
+      background: var(--ink);
+      margin-bottom: 40px;
+    }
+
+    .cup {
+      width: 150px;
+      height: 105px;
+      border: 3px solid var(--ink);
+      border-radius: 8px 8px 55px 55px;
+      margin: 0 auto 18px;
+      position: relative;
+      background: var(--cream);
+    }
+
+    .cup::before {
+      content: "";
+      width: 48px;
+      height: 55px;
+      position: absolute;
+      right: -43px;
+      top: 16px;
+      border: 3px solid var(--ink);
+      border-left: 0;
+      border-radius: 0 50% 50% 0;
+    }
+
+    .coffee {
+      height: 12px;
+      width: 130px;
+      background: #5d3825;
+      border-radius: 50%;
+      position: absolute;
+      left: 7px;
+      top: 5px;
+    }
+
+    .steam {
+      text-align: center;
+      font-family: var(--serif);
+      font-size: 65px;
+      line-height: 35px;
+      margin-bottom: 12px;
+      transform: rotate(-4deg);
+    }
+
+    .art-label {
+      text-align: center;
+      font-family: var(--serif);
+      font-size: 28px;
+      font-style: italic;
+      margin-top: 15px;
+    }
+
+    /* =========================================================
+       GENERALES
+       ========================================================= */
+
+    section {
+      padding: 110px 7vw;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .section-kicker {
+      font-size: 11px;
+      font-weight: bold;
+      color: var(--terracotta);
+      letter-spacing: .28em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: clamp(58px, 8vw, 125px);
+      letter-spacing: -.055em;
+      line-height: .84;
+      margin-bottom: 25px;
+    }
+
+    .section-subtitle {
+      max-width: 650px;
+      font-size: 16px;
+      opacity: .72;
+      margin-bottom: 45px;
+    }
+
+    /* =========================================================
+       HISTORIA
+       ========================================================= */
+
+    .story {
+      display: grid;
+      grid-template-columns: .9fr 1.1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .story-visual {
+      height: 600px;
+      border-radius: 220px 220px 30px 30px;
+      border: 1px solid var(--line);
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 50% 20%, #f6e8bc 0 17%, transparent 18%),
+        linear-gradient(160deg, #536141 0 45%, #d6c9a2 46% 100%);
+    }
+
+    .story-visual::after {
+      content: "UN RINCÓN PARA QUEDARSE";
+      position: absolute;
+      bottom: 30px;
+      left: 30px;
+      right: 30px;
+      color: var(--cream);
+      font-family: var(--serif);
+      font-size: clamp(25px, 3vw, 45px);
+      line-height: .95;
+    }
+
+    .story-copy h2 {
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: clamp(55px, 6vw, 100px);
+      letter-spacing: -.05em;
+      line-height: .85;
+      margin-bottom: 35px;
+    }
+
+    .story-copy p {
+      max-width: 590px;
+      font-size: 18px;
+      line-height: 1.8;
+      margin-bottom: 20px;
+    }
+
+    /* =========================================================
+       CARTA / FILTROS
+       ========================================================= */
+
+    .categories {
+      display: flex;
+      gap: 9px;
+      overflow-x: auto;
+      padding: 3px 0 18px;
+      scrollbar-width: none;
+      margin-bottom: 35px;
+    }
+
+    .categories::-webkit-scrollbar {
+      display: none;
+    }
+
+    .category-btn {
+      flex: 0 0 auto;
+      border: 1px solid rgba(38,38,31,.55);
+      background: transparent;
+      color: var(--ink);
+      padding: 11px 18px;
+      border-radius: 999px;
+      cursor: pointer;
+      text-transform: uppercase;
+      font-size: 11px;
+      font-weight: bold;
+      letter-spacing: .14em;
+      transition: .2s;
+    }
+
+    .category-btn.active,
+    .category-btn:hover {
+      background: var(--ink);
+      color: var(--cream);
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      column-gap: 55px;
+    }
+
+    .product {
+      display: grid;
+      grid-template-columns: 105px 1fr auto;
+      gap: 18px;
+      align-items: center;
+      padding: 22px 0;
+      border-bottom: 1px solid var(--line);
+      transition: opacity .2s;
+    }
+
+    .product.hidden {
+      display: none;
+    }
+
+    .product-img {
+      width: 105px;
+      height: 105px;
+      border-radius: 18px;
+      border: 1px solid var(--line);
+      display: grid;
+      place-items: center;
+      font-size: 39px;
+      background: rgba(255,255,255,.28);
+    }
+
+    .product h3 {
+      font-family: var(--serif);
+      font-size: 22px;
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+
+    .product p {
+      font-size: 13px;
+      opacity: .66;
+      max-width: 290px;
+      min-height: 20px;
+    }
+
+    .price {
+      display: block;
+      font-family: var(--serif);
+      font-size: 19px;
+      font-weight: bold;
+      margin-top: 10px;
+    }
+
+    .add {
+      border: 1px solid var(--ink);
+      border-radius: 999px;
+      background: transparent;
+      padding: 10px 13px;
+      cursor: pointer;
+      font-size: 10px;
+      font-weight: bold;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      transition: .2s;
+    }
+
+    .add:hover {
+      background: var(--green);
+      border-color: var(--green);
+      color: white;
+    }
+
+    /* =========================================================
+       ESPECIAL
+       ========================================================= */
+
+    .special {
+      background: var(--green);
+      color: var(--cream);
+    }
+
+    .special .section-kicker {
+      color: #e4ba91;
+    }
+
+    .special-card {
+      max-width: 1050px;
+      margin: auto;
+      border: 1px solid rgba(255,255,255,.35);
+      border-radius: 35px;
+      padding: 16px;
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      gap: 0;
+    }
+
+    .special-img {
+      min-height: 470px;
+      border-radius: 24px;
+      background:
+        radial-gradient(circle at 50% 35%, #a9583c 0 9%, transparent 10%),
+        radial-gradient(circle at 35% 65%, #e6bd68 0 15%, transparent 16%),
+        radial-gradient(circle at 65% 65%, #69774c 0 16%, transparent 17%),
+        #d8c99e;
+      display: grid;
+      place-items: center;
+      font-size: 100px;
+    }
+
+    .special-copy {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 50px;
+    }
+
+    .special-copy h3 {
+      font-family: var(--serif);
+      font-size: clamp(36px, 4vw, 58px);
+      font-weight: 400;
+      line-height: .98;
+      margin-bottom: 20px;
+    }
+
+    .special-copy p {
+      opacity: .83;
+      margin-bottom: 22px;
+    }
+
+    .special-price {
+      font-family: var(--serif);
+      font-size: 37px;
+      margin-bottom: 25px;
+    }
+
+    .special .add {
+      color: var(--cream);
+      border-color: var(--cream);
+      align-self: flex-start;
+      padding: 14px 22px;
+    }
+
+    .special .add:hover {
+      background: var(--cream);
+      color: var(--green-dark);
+    }
+
+    /* =========================================================
+       EL PATIO
+       ========================================================= */
+
+    .patio-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      grid-template-rows: 280px 280px;
+      gap: 12px;
+      margin-top: 45px;
+    }
+
+    .patio-photo {
+      border-radius: 25px;
+      border: 1px solid var(--line);
+      padding: 25px;
+      display: flex;
+      align-items: flex-end;
+      font-family: var(--serif);
+      font-size: 25px;
+      overflow: hidden;
+      background-color: #cbc5aa;
+    }
+
+    .patio-photo:nth-child(1) {
+      grid-row: span 2;
+      font-size: 45px;
+      color: white;
+      background:
+        linear-gradient(0deg, rgba(20,30,15,.65), transparent 60%),
+        linear-gradient(135deg, #6d7958, #c7b985);
+    }
+
+    .patio-photo:nth-child(2) {
+      background: linear-gradient(135deg, #c99670, #e7d8b6);
+    }
+
+    .patio-photo:nth-child(3) {
+      background: linear-gradient(135deg, #89956d, #d4c999);
+    }
+
+    .patio-photo:nth-child(4) {
+      grid-column: span 2;
+      background: linear-gradient(135deg, #d3b789, #a8b18c);
+    }
+
+    /* =========================================================
+       VISÍTANOS
+       ========================================================= */
+
+    .visit {
+      display: grid;
+      grid-template-columns: .8fr 1.2fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    .detail-row {
+      display: grid;
+      grid-template-columns: 105px 1fr;
+      gap: 15px;
+      padding: 18px 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .detail-row:last-of-type {
+      border-bottom: 1px solid var(--line);
+    }
+
+    .detail-label {
+      font-size: 10px;
+      font-weight: bold;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+    }
+
+    .detail-value {
+      font-size: 14px;
+    }
+
+    .socials {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin: 25px 0;
+    }
+
+    .social {
+      padding: 10px 16px;
+      border: 1px solid var(--ink);
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: bold;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      transition: .2s;
+    }
+
+    .social:hover {
+      background: var(--ink);
+      color: var(--cream);
+    }
+
+    .map-placeholder {
+      min-height: 510px;
+      border: 1px solid var(--ink);
+      border-radius: 30px;
+      padding: 30px;
+      position: relative;
+      overflow: hidden;
+      background:
+        linear-gradient(35deg, transparent 45%, rgba(44,44,35,.12) 46% 48%, transparent 49%),
+        linear-gradient(145deg, transparent 45%, rgba(44,44,35,.12) 46% 48%, transparent 49%),
+        var(--cream);
+      background-size: 90px 90px;
+    }
+
+    .map-pin {
+      position: absolute;
+      left: 50%;
+      top: 48%;
+      transform: translate(-50%, -50%);
+      width: 85px;
+      height: 85px;
+      border-radius: 50% 50% 50% 0;
+      background: var(--terracotta);
+      transform-origin: center;
+      rotate: -45deg;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 12px 35px rgba(0,0,0,.16);
+    }
+
+    .map-pin::after {
+      content: "S";
+      rotate: 45deg;
+      color: white;
+      font-family: var(--serif);
+      font-size: 32px;
+      font-weight: bold;
+    }
+
+    .map-caption {
+      position: absolute;
+      bottom: 20px;
+      left: 20px;
+      right: 20px;
+      padding: 18px;
+      text-align: center;
+      border-radius: 999px;
+      background: var(--ink);
+      color: var(--cream);
+      font-size: 10px;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+    }
+
+    /* =========================================================
+       FOOTER
+       ========================================================= */
+
+    footer {
+      padding: 45px 7vw;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 25px;
+    }
+
+    .footer-brand {
+      font-family: var(--serif);
+      font-size: 28px;
+    }
+
+    footer p {
+      font-size: 11px;
+      opacity: .62;
+    }
+
+    /* =========================================================
+       CARRITO
+       ========================================================= */
+
+    .cart-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(20,20,16,.45);
+      backdrop-filter: blur(5px);
+      z-index: 1999;
+      opacity: 0;
+      pointer-events: none;
+      transition: .25s;
+    }
+
+    .cart-overlay.show {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .cart-panel {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: min(440px, 100%);
+      height: 100%;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      background: var(--cream);
+      z-index: 2000;
+      padding: 30px;
+      transform: translateX(100%);
+      transition: transform .3s ease;
+      display: flex;
+      flex-direction: column;
+      box-shadow: -20px 0 50px rgba(0,0,0,.15);
+    }
+
+    .cart-panel.show {
+      transform: translateX(0);
+    }
+
+    .cart-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 25px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .cart-head h2 {
+      font-family: var(--serif);
+      font-size: 38px;
+      font-weight: normal;
+    }
+
+    .close-cart {
+      width: 42px;
+      height: 42px;
+      border: 1px solid var(--ink);
+      border-radius: 50%;
+      background: transparent;
+      cursor: pointer;
+      font-size: 20px;
+    }
+
+.order-info {
+  padding: 22px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.order-info label {
+  display: block;
+  margin: 0 0 8px;
+  font-size: 10px;
+  font-weight: bold;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+}
+
+.order-info label:not(:first-child) {
+  margin-top: 16px;
+}
+
+.order-info label span {
+  font-weight: normal;
+  letter-spacing: .08em;
+  opacity: .55;
+  text-transform: none;
+}
+
+.order-info input {
+  width: 100%;
+  padding: 13px 15px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: transparent;
+  color: var(--ink);
+  outline: none;
+  font-size: 14px;
+}
+
+.order-info input:focus {
+  border-color: var(--green);
+  box-shadow: 0 0 0 3px rgba(76, 91, 59, .12);
+}
+
+    .cart-items {
+  flex: 0 0 auto;
+  overflow: visible;
+  padding: 15px 0;
+}
+
+    .empty-cart {
+      padding-top: 60px;
+      text-align: center;
+      opacity: .55;
+    }
+
+    .cart-item {
+      padding: 17px 0;
+      border-bottom: 1px solid var(--line);
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 12px;
+    }
+
+    .cart-item h4 {
+      font-family: var(--serif);
+      font-size: 19px;
+      margin-bottom: 5px;
+    }
+
+    .cart-item small {
+      opacity: .68;
+    }
+
+    .remove-item {
+      background: none;
+      border: 0;
+      cursor: pointer;
+      color: var(--terracotta);
+      font-size: 20px;
+    }
+
+    .cart-bottom {
+      border-top: 1px solid var(--line);
+      padding-top: 20px;
+    }
+
+    .cart-total {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--serif);
+      font-size: 25px;
+      margin-bottom: 18px;
+    }
+
+    .whatsapp-order {
+      width: 100%;
+      padding: 16px;
+      border: 0;
+      border-radius: 999px;
+      color: white;
+      background: var(--green);
+      cursor: pointer;
+      text-transform: uppercase;
+      letter-spacing: .12em;
+      font-size: 11px;
+      font-weight: bold;
+    }
+
+    /* =========================================================
+       TOAST
+       ========================================================= */
+
+    .toast {
+      position: fixed;
+      bottom: 25px;
+      left: 50%;
+      transform: translate(-50%, 30px);
+      padding: 14px 22px;
+      border-radius: 999px;
+      background: var(--ink);
+      color: var(--cream);
+      font-size: 12px;
+      z-index: 3000;
+      opacity: 0;
+      pointer-events: none;
+      transition: .25s;
+      box-shadow: var(--shadow);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    /* =========================================================
+       RESPONSIVE
+       ========================================================= */
+
+    @media (max-width: 950px) {
+      .hero,
+      .story,
+      .visit {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding-top: 125px;
+      }
+
+      .hero-art {
+        min-height: 520px;
+      }
+
+      .menu-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .special-card {
+        grid-template-columns: 1fr;
+      }
+
+      .special-img {
+        min-height: 350px;
+      }
+
+      .patio-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .patio-photo:nth-child(1) {
+        grid-row: auto;
+        grid-column: span 2;
+      }
+
+      .story-visual {
+        height: 500px;
+      }
+    }
+
+    @media (max-width: 700px) {
+      .nav {
+        height: 64px;
+        padding: 0 15px;
+      }
+
+      .nav-links a {
+        display: none;
+      }
+
+      .nav-links {
+        gap: 8px;
+      }
+
+      .brand-mark {
+        width: 40px;
+        height: 40px;
+      }
+
+      .cart-top {
+        padding: 9px 12px;
+      }
+
+      .hero {
+        padding-left: 20px;
+        padding-right: 20px;
+      }
+
+      .hero h1 {
+        font-size: clamp(66px, 23vw, 105px);
+      }
+
+      .hero-art {
+        min-height: 470px;
+      }
+
+      .patio-card {
+        min-height: 450px;
+      }
+
+      section {
+        padding: 80px 20px;
+      }
+
+      .section-title {
+        font-size: clamp(55px, 18vw, 90px);
+      }
+
+      .story {
+        gap: 45px;
+      }
+
+      .story-visual {
+        height: 420px;
+      }
+
+      .product {
+        grid-template-columns: 82px 1fr;
+      }
+
+      .product-img {
+        width: 82px;
+        height: 82px;
+      }
+
+      .product .add {
+        grid-column: 2;
+        justify-self: start;
+      }
+
+      .special-copy {
+        padding: 30px 15px 25px;
+      }
+
+      .patio-grid {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .patio-photo {
+        min-height: 230px;
+      }
+
+      .patio-photo:first-child {
+        min-height: 390px;
+      }
+
+      .map-placeholder {
+        min-height: 400px;
+      }
+
+      footer {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+
+/* =========================================================
+   MODAL DE PERSONALIZACIÓN
+   ========================================================= */
+
+.custom-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 3999;
+
+  background: rgba(20, 20, 16, .55);
+  backdrop-filter: blur(6px);
+
+  opacity: 0;
+  pointer-events: none;
+
+  transition: opacity .25s ease;
+}
+
+.custom-modal-overlay.show {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.custom-modal {
+  position: fixed;
+  z-index: 4000;
+
+  width: min(480px, calc(100% - 30px));
+
+  left: 50%;
+  top: 50%;
+
+  transform: translate(-50%, -45%);
+
+  padding: 35px;
+
+  border: 1px solid var(--ink);
+  border-radius: 28px;
+
+  background: var(--cream);
+  color: var(--ink);
+
+  box-shadow: 0 25px 80px rgba(0, 0, 0, .25);
+
+  opacity: 0;
+  pointer-events: none;
+
+  transition:
+    opacity .25s ease,
+    transform .25s ease;
+}
+
+.custom-modal.show {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translate(-50%, -50%);
+}
+
+.custom-modal-close {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+
+  width: 40px;
+  height: 40px;
+
+  display: grid;
+  place-items: center;
+
+  border: 1px solid var(--line);
+  border-radius: 50%;
+
+  background: transparent;
+  color: var(--ink);
+
+  cursor: pointer;
+  font-size: 22px;
+}
+
+.custom-modal-kicker {
+  margin-bottom: 9px;
+
+  color: var(--terracotta);
+
+  font-size: 10px;
+  font-weight: bold;
+
+  letter-spacing: .22em;
+  text-transform: uppercase;
+}
+
+.custom-modal h2 {
+  padding-right: 40px;
+
+  font-family: var(--serif);
+  font-size: 36px;
+  font-weight: normal;
+
+  line-height: 1;
+  margin-bottom: 27px;
+}
+
+.custom-product {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 15px;
+
+  padding: 16px 0;
+
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+
+  margin-bottom: 25px;
+}
+
+.custom-product span {
+  font-family: var(--serif);
+  font-size: 22px;
+}
+
+.custom-product strong {
+  font-family: var(--serif);
+  font-size: 22px;
+}
+
+.custom-modal label {
+  display: block;
+
+  margin-bottom: 9px;
+
+  font-size: 10px;
+  font-weight: bold;
+
+  letter-spacing: .15em;
+  text-transform: uppercase;
+}
+
+.custom-modal label span {
+  opacity: .55;
+  font-weight: normal;
+  text-transform: none;
+  letter-spacing: .05em;
+}
+
+.custom-modal textarea {
+  width: 100%;
+  min-height: 115px;
+
+  padding: 15px;
+
+  resize: vertical;
+
+  border: 1px solid var(--line);
+  border-radius: 15px;
+
+  background: var(--white);
+  color: var(--ink);
+
+  outline: none;
+
+  font-family: var(--sans);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.custom-modal textarea:focus {
+  border-color: var(--green);
+
+  box-shadow: 0 0 0 3px rgba(76, 91, 59, .12);
+}
+
+.custom-note {
+  margin-top: 8px;
+
+  font-size: 11px;
+  opacity: .55;
+}
+
+.custom-confirm {
+  width: 100%;
+
+  margin-top: 25px;
+  padding: 16px 20px;
+
+  border: 0;
+  border-radius: 999px;
+
+  background: var(--green);
+  color: white;
+
+  cursor: pointer;
+
+  font-size: 11px;
+  font-weight: bold;
+
+  letter-spacing: .15em;
+  text-transform: uppercase;
+
+  transition: .2s;
+}
+
+.custom-confirm:hover {
+  background: var(--green-dark);
+  transform: translateY(-1px);
+}
+
+@media (max-width: 600px) {
+  .custom-modal {
+    padding: 28px 22px;
+    border-radius: 22px;
+  }
+
+  .custom-modal h2 {
+    font-size: 31px;
+  }
+}
+
+.cart-item-note {
+  margin-top: 10px;
+  padding: 10px 12px;
+
+  border-left: 3px solid var(--terracotta);
+  border-radius: 0 8px 8px 0;
+
+  background: rgba(173, 96, 70, .07);
+
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.cart-item-note strong {
+  display: block;
+  margin-bottom: 2px;
+
+  color: var(--terracotta);
+
+  font-size: 9px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.whatsapp-notice {
+  margin-bottom: 16px;
+  padding: 15px 16px;
+
+  border: 1px solid var(--line);
+  border-radius: 14px;
+
+  background: rgba(76, 91, 59, .06);
+}
+
+.whatsapp-notice strong {
+  display: block;
+
+  margin-bottom: 5px;
+
+  font-family: var(--serif);
+  font-size: 17px;
+  font-weight: bold;
+}
+
+.whatsapp-notice p {
+  margin: 0;
+
+  font-size: 11px;
+  line-height: 1.5;
+
+  opacity: .68;
+}
+
+.order-confirmation {
+  
+
+  margin-top: 16px;
+  padding: 18px;
+
+  border: 1px solid var(--line);
+  border-radius: 16px;
+
+  background: rgba(76, 91, 59, .08);
+}
+
+.order-confirmation[hidden] {
+  display: none !important;
+}
+
+.order-confirmation strong {
+  display: block;
+  margin-bottom: 7px;
+
+  font-family: var(--serif);
+  font-size: 20px;
+}
+
+.order-confirmation p {
+  margin: 0 0 16px;
+
+  font-size: 11px;
+  line-height: 1.5;
+
+  opacity: .68;
+}
+
+.confirm-order-button,
+.return-order-button {
+  width: 100%;
+
+  padding: 14px 18px;
+
+  border-radius: 999px;
+
+  cursor: pointer;
+
+  font-size: 10px;
+  font-weight: bold;
+  letter-spacing: .13em;
+}
+
+.confirm-order-button {
+  border: 0;
+
+  background: var(--green);
+  color: white;
+}
+
+.return-order-button {
+  margin-top: 8px;
+
+  border: 1px solid var(--ink);
+
+  background: transparent;
+  color: var(--ink);
+}
+
+[hidden] {
+  display: none !important;
+}
+
+  </style>
+</head>
+
+<body>
+
+  <!-- =======================================================
+       NAVEGACIÓN
+       ======================================================= -->
+  <nav class="nav">
+    <a href="#inicio" class="brand-mark" aria-label="Ir al inicio">
+      SATI
+    </a>
+
+    <div class="nav-links">
+      <a href="#historia">Sati</a>
+      <a href="#carta">La carta</a>
+      <a href="#patio">El patio</a>
+      <a href="#visitanos">Visítanos</a>
+
+      <button
+        class="cart-top"
+        id="openCart"
+        type="button"
+        aria-label="Abrir pedido"
+      >
+        Pedido · <span id="cartCount">0</span>
+      </button>
+    </div>
+  </nav>
+
+
+  <!-- =======================================================
+       PORTADA
+       ======================================================= -->
+  <header class="hero" id="inicio">
+
+    <div>
+      <div class="eyebrow">Café · cocina · patio</div>
+
+      <h1>
+        SATI
+        <span>CAFÉ DE PATIO</span>
+      </h1>
+
+      <p class="hero-copy">
+        Un rinconcito para tomar café, comer rico
+        y dejar que el día vaya un poquito más despacio.
+      </p>
+
+      <div class="actions">
+        <a href="#carta" class="btn btn-dark">Ver la carta</a>
+        <a href="#visitanos" class="btn">Cómo llegar</a>
+      </div>
+
+      <div class="hero-note">
+        <span class="dot"></span>
+        Ven a disfrutar del patio · datos de horario por actualizar
+      </div>
+    </div>
+
+    <div class="hero-art" aria-label="Ilustración decorativa de café en un patio">
+      <div class="sun"></div>
+
+      <div class="patio-card">
+        <div class="leaf one"></div>
+        <div class="leaf two"></div>
+
+        <div class="steam">〰</div>
+
+        <div class="cup">
+          <div class="coffee"></div>
+        </div>
+
+        <div class="table-line"></div>
+
+        <div class="art-label">
+          Café sabe mejor en el patio.
+        </div>
+      </div>
+    </div>
+
+  </header>
+
+
+  <!-- =======================================================
+       HISTORIA
+       ======================================================= -->
+  <section id="historia">
+    <div class="story">
+
+      <div class="story-visual"></div>
+
+      <div class="story-copy">
+        <div class="section-kicker">Bienvenidos a Sati</div>
+
+        <h2>
+          Café con<br>
+          pausa.
+        </h2>
+
+        <p>
+          Sati Café de Patio es un espacio para sentarse,
+          conversar y disfrutar de esas cosas sencillas que
+          hacen especial un día: una taza caliente, algo rico
+          para comer y un lugar en el que apetece quedarse.
+        </p>
+
+        <p>
+          Esta primera versión de la web está preparada para
+          incorporar posteriormente la historia real de Sati,
+          sus fotografías y todos los detalles del proyecto.
+        </p>
+
+        <a href="#patio" class="btn" style="margin-top:15px">
+          Conoce el patio
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- =======================================================
+       CARTA
+       Productos y precios provisionales.
+       Sustitúyelos cuando tengamos el menú real.
+       ======================================================= -->
+  <section id="carta">
+
+    <div class="section-kicker">Para comer y beber</div>
+
+    <h2 class="section-title">LA CARTA</h2>
+
+    <p class="section-subtitle">
+      Una selección de bebidas y platos para disfrutar sin prisas.
+      Los productos y precios de esta maqueta son de demostración.
+    </p>
+
+    <div class="categories">
+      <button class="category-btn active" data-filter="all" type="button">Todo</button>
+      <button class="category-btn" data-filter="calientes" type="button">Calientes</button>
+      <button class="category-btn" data-filter="frios" type="button">Fríos</button>
+      <button class="category-btn" data-filter="desayunos" type="button">Desayunos</button>
+      <button class="category-btn" data-filter="dulces" type="button">Dulces</button>
+      <button class="category-btn" data-filter="salados" type="button">Salados</button>
+    </div>
+
+    <div class="menu-grid">
+
+      <article class="product" data-category="calientes">
+        <div class="product-img">☕</div>
+
+        <div>
+          <h3>Espresso</h3>
+          <p>Café intenso y aromático.</p>
+          <span class="price">$45</span>
+        </div>
+
+        <button
+          class="add"
+          type="button"
+          data-name="Espresso"
+          data-price="45"
+        >
+          + Agregar
+        </button>
+      </article>
+
+
+      <article class="product" data-category="calientes">
+        <div class="product-img">☕</div>
+
+        <div>
+          <h3>Americano</h3>
+          <p>Espresso y agua caliente.</p>
+          <span class="price">$50</span>
+        </div>
+
+        <button
+          class="add"
+          type="button"
+          data-name="Americano"
+          data-price="50"
+        >
+          + Agregar
+        </button>
+      </article>
+
+
+      <article class="product" data-category="calientes">
+        <div class="product-img">🥛</div>
+
+        <div>
+          <h3>Latte</h3>
+          <p>Café espresso con leche cremosa.</p>
+          <span class="price">$65</span>
+        </div>
+
+        <button
+          class="add"
+          type="button"
+          data-name="Latte"
+          data-price="65"
+        >
+          + Agregar
+        </button>
+      </article>
+
+
+      <article class="product" data-category="calientes">
+        <div class="product-img">🤎</div>
+
+        <div>
+          <h3>Moka</h3>
+          <p>Café, leche y un toque de chocolate.</p>
+          <span class="price">$72</span>
+        </div>
+
+        <button
+          class="add"
+          type="button"
+          data-name="Moka"
+          data-price="72"
+        >
+          + Agregar
+        </button>
+      </article>
+
+
+      <article class="product" data-category="frios">
+        <div class="product-img">🧊</div>
+
+        <div>
+          <h3>Cold Brew</h3>
+          <p>Café frío, suave y refrescante.</p>
+          <span class="price">$70</span>
+        </div>
+
+        <button
+          class="add"
+          type="button"
+          data-name="Cold Brew"
+          data-price="70"
+        >
+          + Agregar
+        </button>
+      </article>
+
+
+      <article class="product" data-category="frios">
+        <div class="product-img">🍊</div>
+
+        <div>
+          <h3>Bebida de temporada</h3>
+          <p>Una opción fresca de la casa.</p>
+          <span class="price">$75</span>
+        </div>
+
+        <button
+          class="add"
+          type="button"
+          data-name="Bebida de temporada"
+          data-price="75"
+        >
+          + Agregar
+        </button>
+      </article>
+
+
+      <article class="product" data-category="desayunos">
+        <div class="product-img">🍳</div>
+
+        <div>
+          <h3>Desayuno Sati</h3>
+          <p>Una opción completa para empezar el día.</p>
+          <span class="price">$145</span>
+        </div>
+
+        <button
+          class="add"
+          type="button"
+          data-name="Desayuno Sati"
+          data-price="145"
+        >
+          + Agregar
+        </button>
+      </article>
+
+
+      <article class="product" data-category="salados">
+        <div class="product-img">🥪</div>
+
+        <div>
+          <h3>Sándwich de la casa</h3>
+          <p>Preparado al momento.</p>
+          <span class="price">$110</span>
+        </div>
+
+        <button
+          class="add"
+          type="button"
+          data-name="Sándwich de la casa"
+          data-price="110"
+        >
+          + Agregar
+        </button>
+      </article>
+
+
+      <article class="product" data-category="dulces">
+        <div class="product-img">🍰</div>
+
+        <div>
+          <h3>Pastel del día</h3>
+          <p>Pregunta por el sabor disponible.</p>
+          <span class="price">$75</span>
+        </div>
+
+        <button
+          class="add"
+          type="button"
+          data-name="Pastel del día"
+          data-price="75"
+        >
+          + Agregar
+        </button>
+      </article>
+
+
+      <article class="product" data-category="dulces">
+        <div class="product-img">🥐</div>
+
+        <div>
+          <h3>Pan dulce</h3>
+          <p>Perfecto para acompañar el café.</p>
+          <span class="price">$48</span>
+        </div>
+
+        <button
+          class="add"
+          type="button"
+          data-name="Pan dulce"
+          data-price="48"
+        >
+          + Agregar
+        </button>
+      </article>
+
+    </div>
+  </section>
+
+
+  <!-- =======================================================
+       ESPECIAL DEL DÍA
+       ======================================================= -->
+  <section class="special" id="especial">
+
+    <div class="section-kicker">De hoy, hecho en casa</div>
+
+    <h2 class="section-title">
+      HOY EN<br>SATI
+    </h2>
+
+    <div class="special-card">
+
+      <div class="special-img" aria-label="Espacio para fotografía del especial">
+        🍽️
+      </div>
+
+      <div class="special-copy">
+        <h3>El especial del patio</h3>
+
+        <p>
+          Este espacio puede cambiar cada día para destacar
+          desayunos, platos especiales, repostería o bebidas
+          de temporada.
+        </p>
+
+        <div class="special-price">$165</div>
+
+        <button
+          class="add"
+          type="button"
+          data-name="Especial del patio"
+          data-price="165"
+        >
+          + Agregar al pedido
+        </button>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- =======================================================
+       EL PATIO
+       ======================================================= -->
+  <section id="patio">
+
+    <div class="section-kicker">Nuestro rincón</div>
+
+    <h2 class="section-title">EL PATIO</h2>
+
+    <p class="section-subtitle">
+      Aquí podemos colocar fotografías reales del espacio,
+      las plantas, las mesas, el café y los pequeños detalles
+      que hacen reconocible a Sati.
+    </p>
+
+    <div class="patio-grid">
+      <div class="patio-photo">
+        Un lugar para bajar el ritmo.
+      </div>
+
+      <div class="patio-photo">
+        Café.
+      </div>
+
+      <div class="patio-photo">
+        Plantitas.
+      </div>
+
+      <div class="patio-photo">
+        Y sobremesas que se alargan.
+      </div>
+    </div>
+
+  </section>
+
+
+  <!-- =======================================================
+       VISÍTANOS
+       Dirección y horarios pendientes de sustituir.
+       ======================================================= -->
+  <section id="visitanos">
+
+    <div class="visit">
+
+      <div>
+        <div class="section-kicker">Ven a conocernos</div>
+
+        <h2 class="section-title">VISÍTANOS</h2>
+
+        <div class="detail-row">
+          <div class="detail-label">Dirección</div>
+          <div class="detail-value">
+            Dirección de Sati por actualizar
+          </div>
+        </div>
+
+        <div class="detail-row">
+          <div class="detail-label">Horario</div>
+          <div class="detail-value">
+            Horario de apertura por actualizar
+          </div>
+        </div>
+
+        <div class="detail-row">
+          <div class="detail-label">Pedidos</div>
+          <div class="detail-value">
+            Consulta disponibilidad directamente con Sati
+          </div>
+        </div>
+
+        <div class="socials">
+          <a
+            class="social"
+            href="https://www.instagram.com/saticafedepatio/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Instagram ↗
+          </a>
+
+          <!--
+            Sustituir el # cuando tengamos el WhatsApp real.
+          -->
+          <a class="social" href="#" id="whatsappLink">
+            WhatsApp
+          </a>
+        </div>
+
+        <a
+          href="https://www.instagram.com/saticafedepatio/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-dark"
+        >
+          Escríbenos
+        </a>
+      </div>
+
+
+      <div class="map-placeholder">
+
+        <div class="map-pin"></div>
+
+        <div class="map-caption">
+          Aquí irá el mapa real de Sati · dirección pendiente
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- =======================================================
+       FOOTER
+       ======================================================= -->
+  <footer>
+    <div class="footer-brand">Sati Café de Patio</div>
+
+    <p>
+      © <span id="year"></span> Sati Café de Patio ·
+      Hecho con cafecito.
+    </p>
+
+    <a
+      href="https://www.instagram.com/saticafedepatio/"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="social"
+    >
+      @saticafedepatio
+    </a>
+  </footer>
+
+
+  <!-- =======================================================
+       PANEL DEL PEDIDO
+       ======================================================= -->
+  <div class="cart-overlay" id="cartOverlay"></div>
+
+  <aside
+    class="cart-panel"
+    id="cartPanel"
+    aria-label="Tu pedido"
+  >
+
+    <div class="cart-head">
+      <h2>Tu pedido</h2>
+
+      <button
+        type="button"
+        class="close-cart"
+        id="closeCart"
+        aria-label="Cerrar pedido"
+      >
+        ×
+      </button>
+    </div>
+
+<div class="order-info">
+  <label for="tableNumber">Mesa</label>
+  <input
+    type="number"
+    id="tableNumber"
+    placeholder="Ej. 3"
+    min="1"
+    max="99"
+    inputmode="numeric"
+  >
+
+  <label for="customerName">Nombre <span>(opcional)</span></label>
+  <input
+    type="text"
+    id="customerName"
+    placeholder="¿A nombre de quién?"
+    maxlength="40"
+    autocomplete="name"
+  >
+</div>
+
+    <div class="cart-items" id="cartItems">
+      <div class="empty-cart">
+        Todavía no has agregado nada.<br>
+        El cafecito te está esperando ☕
+      </div>
+    </div>
+
+    <div class="cart-bottom">
+      <div class="cart-total">
+        <span>Total</span>
+        <strong id="cartTotal">$0</strong>
+      </div>
+
+<div id="whatsappStep">
+
+<div class="whatsapp-notice">
+  <strong>Tu pedido está casi listo</strong>
+
+  <p>
+    Te llevaremos a WhatsApp para que envíes tu pedido a Sati.
+    Cuando lo hayas enviado, vuelve aquí para finalizarlo.
+  </p>
+</div>
+
+<button
+  class="whatsapp-order"
+  id="sendOrder"
+  type="button"
+>
+  PREPARAR PEDIDO POR WHATSAPP
+</button>
+
+</div>
+
+  <div 
+       class="order-confirmation" 
+       id="orderConfirmation" 
+       hidden
+  >
+
+  <strong>¿Ya enviaste tu pedido?</strong>
+
+  <p>
+    Confirma únicamente cuando hayas enviado el mensaje por WhatsApp.
+  </p>
+
+  <button
+    type="button"
+    class="confirm-order-button"
+    id="confirmOrderSent"
+    
+  >
+    SÍ, YA LO ENVIÉ
+  </button>
+
+  <button
+    type="button"
+    class="return-order-button"
+    id="returnToOrder"
+
+    document
+  .getElementById("confirmOrderSent")
+  .addEventListener("click", function () {
+
+    // Vacía los productos
+    cart.length = 0;
+    updateCart();
+
+    // Limpia el nombre
+    document.getElementById("customerName").value = "";
+
+    // Oculta la confirmación
+    document
+      .getElementById("orderConfirmation")
+      .setAttribute("hidden", "");
+
+    // Deja listo el estado inicial para el siguiente pedido
+    document
+      .getElementById("whatsappStep")
+      .removeAttribute("hidden");
+
+    // Cierra el panel
+    hideCart();
+
+    // Mensaje final
+    showToast("Pedido confirmado");
+  });
+    
+  >
+    VOLVER A MI PEDIDO
+  </button>
+</div>
+
+
+    </div>
+
+  </aside>
+
+
+  <div class="toast" id="toast">
+    Agregado al pedido ☕
+  </div>
+
+
+  <!-- =======================================================
+       JAVASCRIPT
+       ======================================================= -->
+
+<div class="custom-modal-overlay" id="customModalOverlay"></div>
+
+<div class="custom-modal" id="customModal" role="dialog" aria-modal="true" aria-labelledby="customModalTitle">
+  <button
+    type="button"
+    class="custom-modal-close"
+    id="closeCustomModal"
+    aria-label="Cerrar"
+  >
+    ×
+  </button>
+
+  <div class="custom-modal-kicker">Tu pedido</div>
+
+  <h2 id="customModalTitle">Personaliza tu pedido</h2>
+
+  <div class="custom-product">
+    <span id="customProductName">Latte</span>
+    <strong id="customProductPrice">$65</strong>
+  </div>
+
+  <label for="customNotes">
+    Indicaciones especiales <span>(opcional)</span>
+  </label>
+
+  <textarea
+    id="customNotes"
+    rows="4"
+    maxlength="180"
+    placeholder="Ej. leche deslactosada, sin azúcar, extra caliente, poca espuma..."
+  ></textarea>
+
+  <div class="custom-note">
+    Si no necesitas ningún cambio, déjalo en blanco.
+  </div>
+
+  <button
+    type="button"
+    class="custom-confirm"
+    id="confirmCustomProduct"
+  >
+    Agregar al pedido
+  </button>
+</div>
+
+  <script>
+
+console.log("1 - SCRIPT INICIADO");
+
+
+      /* =====================================================
+         CONFIGURACIÓN
+
+         Cuando tengas el número de WhatsApp real de Sati,
+         escríbelo aquí con código de país, solo números.
+
+         Ejemplo México:
+         525512345678
+
+         NO uses +, espacios ni guiones.
+         ===================================================== */
+
+      const SATI_WHATSAPP = "525582614299";
+
+
+      /* =====================================================
+         ELEMENTOS
+         ===================================================== */
+
+      const cart = [];
+
+      const cartPanel = document.getElementById("cartPanel");
+      const cartOverlay = document.getElementById("cartOverlay");
+      const cartItems = document.getElementById("cartItems");
+      const cartCount = document.getElementById("cartCount");
+      const cartTotal = document.getElementById("cartTotal");
+
+      const openCart = document.getElementById("openCart");
+      const closeCart = document.getElementById("closeCart");
+      const sendOrder = document.getElementById("sendOrder");
+
+      const orderConfirmation =
+  document.getElementById("orderConfirmation");
+
+const confirmOrderSent =
+  document.getElementById("confirmOrderSent");
+
+const returnToOrder =
+  document
+  .getElementById("returnToOrder");
+
+const whatsappNotice =
+  document.querySelector(".whatsapp-notice");
+
+let lastOrderReference = "";
+
+
+
+      const toast = document.getElementById("toast");
+      const whatsappLink = document.getElementById("whatsappLink");
+
+
+      /* =====================================================
+         AÑO AUTOMÁTICO
+         ===================================================== */
+
+      document.getElementById("year").textContent =
+        new Date().getFullYear();
+
+
+      /* =====================================================
+         FILTROS DE LA CARTA
+         ===================================================== */
+
+      const categoryButtons =
+        document.querySelectorAll(".category-btn");
+
+      const products =
+        document.querySelectorAll(".product");
+
+      categoryButtons.forEach(button => {
+        button.addEventListener("click", () => {
+          categoryButtons.forEach(btn => {
+            btn.classList.remove("active");
+          });
+
+          button.classList.add("active");
+
+          const filter = button.dataset.filter;
+
+          products.forEach(product => {
+            const category = product.dataset.category;
+
+            if (filter === "all" || category === filter) {
+              product.classList.remove("hidden");
+            } else {
+              product.classList.add("hidden");
+            }
+          });
+        });
+      });
+
+
+      /* =====================================================
+         ABRIR / CERRAR CARRITO
+         ===================================================== */
+
+      function showCart() {
+  cartPanel.classList.add("show");
+  cartOverlay.classList.add("show");
+  document.body.style.overflow = "hidden";
+}
+
+      function hideCart() {
+        cartPanel.classList.remove("show");
+        cartOverlay.classList.remove("show");
+        document.body.style.overflow = "";
+      }
+
+      openCart.addEventListener("click", showCart);
+      closeCart.addEventListener("click", hideCart);
+      cartOverlay.addEventListener("click", hideCart);
+
+      document.addEventListener("keydown", event => {
+        if (event.key === "Escape") {
+          hideCart();
+        }
+      });
+
+
+      /* =====================================================
+         TOAST
+         ===================================================== */
+
+      let toastTimer;
+
+      function showToast(message) {
+        clearTimeout(toastTimer);
+
+        toast.textContent = message;
+        toast.classList.add("show");
+
+        toastTimer = setTimeout(() => {
+          toast.classList.remove("show");
+        }, 1700);
+      }
+
+
+      /* =====================================================
+         AGREGAR PRODUCTOS
+         ===================================================== */
+
+      /* =====================================================
+   MODAL DE PERSONALIZACIÓN
+   ===================================================== */
+
+const customModal = document.getElementById("customModal");
+const customModalOverlay = document.getElementById("customModalOverlay");
+const closeCustomModal = document.getElementById("closeCustomModal");
+
+const customProductName = document.getElementById("customProductName");
+const customProductPrice = document.getElementById("customProductPrice");
+
+const customNotes = document.getElementById("customNotes");
+const confirmCustomProduct = document.getElementById("confirmCustomProduct");
+
+let pendingProduct = null;
+
+
+/* ABRIR MODAL */
+
+function openCustomModal(name, price) {
+  pendingProduct = {
+    name: name,
+    price: price
+  };
+
+  customProductName.textContent = name;
+  customProductPrice.textContent = "$" + price.toFixed(0);
+
+  customNotes.value = "";
+
+  customModal.classList.add("show");
+  customModalOverlay.classList.add("show");
+
+  setTimeout(() => {
+    customNotes.focus();
+  }, 100);
+}
+
+
+/* CERRAR MODAL */
+
+function hideCustomModal() {
+  customModal.classList.remove("show");
+  customModalOverlay.classList.remove("show");
+
+  pendingProduct = null;
+  customNotes.value = "";
+}
+
+
+/* BOTONES + AGREGAR */
+
+/* BOTONES + AGREGAR */
+
+document.querySelectorAll(".add").forEach(button => {
+  button.addEventListener("click", () => {
+    const name = button.dataset.name;
+    const price = Number(button.dataset.price);
+
+    if (!name || !Number.isFinite(price)) {
+      return;
+    }
+
+    console.log("CLICK EN PRODUCTO:", name, price);
+    openCustomModal(name, price);
+  });
+});
+
+/* aquí continúa el código siguiente */
+
+
+/* CERRAR CON LA X */
+
+closeCustomModal.addEventListener(
+  "click",
+  hideCustomModal
+);
+
+
+/* CERRAR TOCANDO FUERA */
+
+customModalOverlay.addEventListener(
+  "click",
+  hideCustomModal
+);
+
+
+/* CONFIRMAR PRODUCTO */
+
+confirmCustomProduct.addEventListener("click", () => {
+
+  if (!pendingProduct) {
+    return;
+  }
+
+  const notes = customNotes.value.trim();
+
+  cart.push({
+    name: pendingProduct.name,
+    price: pendingProduct.price,
+    quantity: 1,
+    notes: notes
+  });
+
+  const addedName = pendingProduct.name;
+
+  hideCustomModal();
+
+  updateCart();
+
+  showToast(
+    addedName + " agregado al pedido"
+  );
+});
+
+
+/* CERRAR CON ESC */
+
+document.addEventListener("keydown", event => {
+
+  if (
+    event.key === "Escape" &&
+    customModal.classList.contains("show")
+  ) {
+    hideCustomModal();
+  }
+
+});
+
+
+      /* =====================================================
+         ACTUALIZAR CARRITO
+         ===================================================== */
+
+      function updateCart() {
+        const quantity = cart.reduce(
+          (total, item) => total + item.quantity,
+          0
+        );
+
+        const total = cart.reduce(
+          (sum, item) => sum + (item.price * item.quantity),
+          0
+        );
+
+        cartCount.textContent = quantity;
+        cartTotal.textContent = "$" + total.toFixed(0);
+
+        if (cart.length === 0) {
+          cartItems.innerHTML = `
+            <div class="empty-cart">
+              Todavía no has agregado nada.<br>
+              El cafecito te está esperando ☕
+            </div>
+          `;
+
+          return;
+        }
+
+        cartItems.innerHTML = "";
+
+        cart.forEach((item, index) => {
+          const element = document.createElement("div");
+
+          element.className = "cart-item";
+
+          element.innerHTML = `
+  <div>
+    <h4>${escapeHTML(item.name)}</h4>
+
+    <small>
+      ${item.quantity} × $${item.price.toFixed(0)}
+      · $${(item.quantity * item.price).toFixed(0)}
+    </small>
+
+    ${
+      item.notes
+        ? `
+          <div class="cart-item-note">
+            <strong>Indicación:</strong>
+            ${escapeHTML(item.notes)}
+          </div>
+        `
+        : ""
+    }
+  </div>
+
+  <button
+    type="button"
+    class="remove-item"
+    aria-label="Quitar ${escapeHTML(item.name)}"
+    data-index="${index}"
+  >
+    ×
+  </button>
+`;
+
+          cartItems.appendChild(element);
+        });
+
+        document
+          .querySelectorAll(".remove-item")
+          .forEach(button => {
+            button.addEventListener("click", () => {
+              const index = Number(button.dataset.index);
+
+              if (
+                Number.isInteger(index) &&
+                index >= 0 &&
+                index < cart.length
+              ) {
+                cart.splice(index, 1);
+                updateCart();
+              }
+            });
+          });
+      }
+
+
+      /* =====================================================
+         EVITAR HTML NO DESEADO EN NOMBRES
+         ===================================================== */
+
+      function escapeHTML(value) {
+        return String(value)
+          .replaceAll("&", "&amp;")
+          .replaceAll("<", "&lt;")
+          .replaceAll(">", "&gt;")
+          .replaceAll('"', "&quot;")
+          .replaceAll("'", "&#039;");
+      }
+
+
+      /* =====================================================
+         PEDIDO POR WHATSAPP
+         ===================================================== */
+
+console.log("2 - LLEGÓ A SENDORDER");
+
+      sendOrder.addEventListener("click", () => {
+
+        console.log("WHATSAPP 1: click recibido");
+        if (cart.length === 0) {
+          showToast("Primero agrega algo al pedido ☕");
+          return;
+        }
+
+        if (!SATI_WHATSAPP) {
+          showToast(
+            "Falta configurar el WhatsApp real de Sati"
+          );
+          return;
+        }
+
+const tableInput = document.getElementById("tableNumber");
+const nameInput = document.getElementById("customerName");
+
+const tableNumber = tableInput.value.trim();
+const customerName = nameInput.value.trim();
+
+if (!tableNumber) {
+  showToast("Indica tu número de mesa");
+  tableInput.focus();
+  return;
+}
+
+const caracteres = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+let codigoPedido = "";
+
+for (let i = 0; i < 4; i++) {
+  codigoPedido += caracteres.charAt(
+    Math.floor(Math.random() * caracteres.length)
+  );
+}
+
+const referenciaPedido = "SATI-" + codigoPedido;
+
+lastOrderReference = referenciaPedido;
+
+
+        let message = "NUEVO PEDIDO SATI\n\n";
+message += "Me gustaría realizar el siguiente pedido:\n\n";
+
+message += "Pedido: " + referenciaPedido + "\n";
+
+message += "Mesa: " + tableNumber + "\n";
+
+if (customerName) {
+  message += "Nombre: " + customerName + "\n";
+}
+
+message += "\n";
+
+cart.forEach(item => {
+  message +=
+    "- " +
+    item.quantity +
+    " x " +
+    item.name +
+    " - $" +
+    (item.price * item.quantity).toFixed(0) +
+    "\n";
+
+  if (item.notes) {
+    message +=
+      "  Indicacion: " +
+      item.notes +
+      "\n";
+  }
+
+  message += "\n";
+});
+
+const total = cart.reduce(
+  (sum, item) => sum + item.price * item.quantity,
+  0
+);
+
+message += "\n*Total: $" + total.toFixed(0) + "*";
+message += "\n\n¿Me confirmas disponibilidad? ¡Gracias!";
+
+const url =
+  "https://wa.me/" +
+  SATI_WHATSAPP +
+  "?text=" +
+  encodeURIComponent(message);
+
+window.open(
+  url,
+  "_blank",
+  "noopener,noreferrer"
+);
+
+document.getElementById("whatsappStep").hidden = true;
+
+document
+  .getElementById("orderConfirmation")
+  .removeAttribute("hidden");
+
+});
+      /* =====================================================
+         BOTÓN WHATSAPP DE VISÍTANOS
+         ===================================================== */
+
+      whatsappLink.addEventListener("click", event => {
+        event.preventDefault();
+
+        if (!SATI_WHATSAPP) {
+          showToast(
+            "Añade el número de WhatsApp de Sati al código"
+          );
+          return;
+        }
+
+        window.open(
+          "https://wa.me/" + SATI_WHATSAPP,
+          "_blank",
+          "noopener,noreferrer"
+        );
+      });  
+
+console.log("3 - SCRIPT COMPLETO");
+
+window.probarConfirmacion = function () {
+  document.getElementById("orderConfirmation").hidden = false;
+};
+
+document
+  .getElementById("returnToOrder")
+  .addEventListener("click", function () {
+
+    document
+      .getElementById("orderConfirmation")
+      .setAttribute("hidden", "");
+
+    document
+      .getElementById("whatsappStep")
+      .removeAttribute("hidden");
+
+  });
+
+  confirmOrderSent.addEventListener("click", function () {
+  cart.length = 0;
+  updateCart();
+
+  const customerName =
+    document.getElementById("customerName");
+
+  if (customerName) {
+    customerName.value = "";
+  }
+
+  document
+    .getElementById("orderConfirmation")
+    .setAttribute("hidden", "");
+
+  document
+    .getElementById("whatsappStep")
+    .removeAttribute("hidden");
+
+  hideCart();
+
+  showToast("Pedido confirmado");
+});
+
+  </script>
+
+</body>
+</html>
