@@ -2256,6 +2256,19 @@ console.log("1 - SCRIPT INICIADO");
 
       const cart = [];
 
+/* =====================================================
+   DETECTAR MESA DESDE LA URL
+   ===================================================== */
+
+const parametrosURL = new URLSearchParams(window.location.search);
+const mesaDesdeURL = parametrosURL.get("mesa");
+
+const campoMesa = document.getElementById("tableNumber");
+
+if (mesaDesdeURL && campoMesa) {
+  campoMesa.value = mesaDesdeURL;
+}
+
       const cartPanel = document.getElementById("cartPanel");
       const cartOverlay = document.getElementById("cartOverlay");
       const cartItems = document.getElementById("cartItems");
