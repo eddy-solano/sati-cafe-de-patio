@@ -2121,21 +2121,12 @@
         </div>
 
         <div class="socials">
-          <a
-            class="social"
-            href="https://www.instagram.com/saticafedepatio/"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Instagram ↗
-          </a>
+          
 
           <!--
             Sustituir el # cuando tengamos el WhatsApp real.
           -->
-          <a class="social" href="#" id="whatsappLink">
-            WhatsApp
-          </a>
+          
         </div>
 
         <a
@@ -2894,22 +2885,7 @@ document
          BOTÓN WHATSAPP DE VISÍTANOS
          ===================================================== */
 
-      whatsappLink.addEventListener("click", event => {
-        event.preventDefault();
-
-        if (!SATI_WHATSAPP) {
-          showToast(
-            "Añade el número de WhatsApp de Sati al código"
-          );
-          return;
-        }
-
-        window.open(
-          "https://wa.me/" + SATI_WHATSAPP,
-          "_blank",
-          "noopener,noreferrer"
-        );
-      });  
+        
 
 console.log("3 - SCRIPT COMPLETO");
 
