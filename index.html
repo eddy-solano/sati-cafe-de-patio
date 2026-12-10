@@ -12,6 +12,147 @@
 
   <style>
 
+    .sati-moments {
+  margin-top: 32px;
+}
+
+.moments-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.moments-grid img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 18px;
+}
+
+.section-kicker.moments-title {
+  font-size: 18px !important;
+  letter-spacing: .14em;
+  line-height: 1.2;
+}
+
+.moments-instagram {
+  display: inline-flex;
+  margin-top: 16px;
+  background: #833ab4 !important;
+  color: #ffffff !important;
+  border: 1px solid #833ab4 !important;
+}
+
+.moments-instagram:hover {
+  background: #6f2f99 !important;
+  color: #ffffff !important;
+  border-color: #6f2f99 !important;
+}
+
+    .patio-ritmo {
+  position: relative;
+  background-image: url("../images/sati-bajar-ritmo-1.png") !important;
+  background-size: cover !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+  color: var(--cream);
+  overflow: hidden;
+}
+
+.patio-ritmo::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 48%;
+  background: linear-gradient(
+    to top,
+    rgba(24, 30, 20, .82),
+    rgba(24, 30, 20, 0)
+  );
+  pointer-events: none;
+}
+
+.patio-ritmo span {
+  position: relative;
+  z-index: 1;
+
+  display: inline-block;
+  padding: 0;
+
+  background: transparent;
+  color: var(--cream);
+
+  text-shadow: none;
+}
+
+   .patio-sobremesa {
+  background-image: url("../images/sati-sobremesa-1.png") !important;
+  background-size: cover !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+  white-space: nowrap;
+font-size: 14px;
+padding: 6px 9px;
+}
+
+.patio-sobremesa span {
+  position: relative;
+  z-index: 1;
+  display: inline-block;
+  padding: 6px 10px;
+  background: rgba(63, 82, 52, .88);
+  color: var(--cream);
+  border-radius: 999px;
+} 
+
+    .patio-cafe {
+  background-image: url("../images/sati-cafe-1.png") !important;
+  background-size: cover !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+}
+
+.patio-cafe span {
+  position: relative;
+  z-index: 1;
+  display: inline-block;
+  padding: 6px 10px;
+  background: rgba(63, 82, 52, .88);
+  color: var(--cream);
+  border-radius: 999px;
+}
+
+    .patio-plantitas {
+  background-image: url("../images/sati-plantita-1.png") !important;
+  background-size: cover !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+  color: #3f5234;
+}
+
+.patio-plantitas span {
+  position: relative;
+  z-index: 1;
+
+  display: inline-block;
+  padding: 6px 10px;
+
+  background: rgba(63, 82, 52, .88);
+  color: var(--cream);
+
+  border-radius: 999px;
+}
+
+
+.patio-plantitas span {
+  position: relative;
+  z-index: 1;
+}
+
    .footer-socials {
   display: flex;
   gap: 10px;
@@ -1824,9 +1965,8 @@
         </p>
 
         <p>
-          Esta primera versión de la web está preparada para
-          incorporar posteriormente la historia real de Sati,
-          sus fotografías y todos los detalles del proyecto.
+          Ven por el café, quédate por el patio. Entre plantitas, 
+          algo rico y buena conversación, Sati invita a bajar el ritmo.
         </p>
 
         <a href="#patio" class="btn btn-green" style="margin-top:15px">
@@ -2120,29 +2260,46 @@
     <h2 class="section-title">EL PATIO</h2>
 
     <p class="section-subtitle">
-      Aquí podemos colocar fotografías reales del espacio,
-      las plantas, las mesas, el café y los pequeños detalles
-      que hacen reconocible a Sati.
+      Café, plantitas y sobremesa. Pequeños rincones para bajar el ritmo y disfrutar del momento.
     </p>
 
     <div class="patio-grid">
-      <div class="patio-photo">
-        Un lugar para bajar el ritmo.
-      </div>
+  <div class="patio-photo patio-ritmo">
+    <span>Un lugar para<br>bajar el ritmo</span>
+  </div>
 
-      <div class="patio-photo">
-        Café.
-      </div>
+      <div class="patio-photo patio-cafe">
+  <span>Café</span>
+</div>
 
-      <div class="patio-photo">
-        Plantitas.
-      </div>
+     <div class="patio-photo patio-plantitas">
+  <span>Plantitas</span>
+</div>
 
-      <div class="patio-photo">
-        Y sobremesas que se alargan.
-      </div>
+      <div class="patio-photo patio-sobremesa">
+  <span>Sobremesa</span>
+</div>
     </div>
+<div class="sati-moments">
+  <div class="section-kicker moments-title">Momentos Sati</div>
 
+
+  <div class="moments-grid">
+    <img src="../images/sati-galeria-1.png" alt="Momento en Sati">
+    <img src="../images/sati-galeria-2.png" alt="Detalle de Sati">
+    <img src="../images/sati-galeria-3.png" alt="Café y algo rico en Sati">
+    <img src="../images/sati-galeria-4.png" alt="Rincón de Sati">
+  </div>
+
+  <a
+    href="https://www.instagram.com/saticafedepatio/"
+    target="_blank"
+    rel="noopener noreferrer"
+    class="btn moments-instagram"
+  >
+    Ver más en Instagram ↗
+  </a>
+</div>
   </section>
 
 
